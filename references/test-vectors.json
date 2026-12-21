@@ -1,0 +1,54 @@
+{
+  "valid": [
+    {
+      "input": "12.ABC.345/01DE-35",
+      "normalized": "12ABC34501DE35",
+      "is_alphanumeric": true,
+      "note": "Exemplo oficial da Receita Federal / Serpro"
+    },
+    {
+      "input": "12ABC34501DE35",
+      "normalized": "12ABC34501DE35",
+      "is_alphanumeric": true,
+      "note": "Exemplo oficial sem máscara"
+    },
+    {
+      "input": "12.abc.345/01de-35",
+      "normalized": "12ABC34501DE35",
+      "is_alphanumeric": true,
+      "note": "Letras minúsculas devem ser normalizadas para maiúsculas"
+    },
+    {
+      "input": "11.222.333/0001-81",
+      "normalized": "11222333000181",
+      "is_alphanumeric": false,
+      "note": "CNPJ numérico legado válido (compatibilidade retroativa)"
+    }
+  ],
+  "invalid": [
+    {
+      "input": "12.ABC.345/01DE-36",
+      "reason": "DV incorreto"
+    },
+    {
+      "input": "12.ABC.345/01DE-3A",
+      "reason": "DV não pode conter letras"
+    },
+    {
+      "input": "12.ABC.345/01DE",
+      "reason": "Tamanho diferente de 14"
+    },
+    {
+      "input": "00.000.000/0000-00",
+      "reason": "Sequência repetida inválida"
+    },
+    {
+      "input": "AA.AAA.AAA/AAAA-00",
+      "reason": "Sequência alfanumérica repetida inválida"
+    },
+    {
+      "input": "12.AB@.345/01DE-35",
+      "reason": "Caractere especial inválido"
+    }
+  ]
+}
